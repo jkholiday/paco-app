@@ -1,5 +1,5 @@
 /* ===========================================================
-   Waar is Paco? — app-logica
+   Waar is Paco? — app-logica (v1.2)
    =========================================================== */
 
 const STORE_KEY = 'paco-app-state-v1';
@@ -120,7 +120,6 @@ $('home-train-card').addEventListener('click', ()=> goTo('trein'));
 /* foto van Paco: kijk welke foto's er zijn (img/paco1-3.jpg), wissel per dag */
 let pacoPhotos = null; // null = nog aan het laden
 function renderPacoPhoto(){
-  const wrap = $('home-paco-photo');
   if(pacoPhotos === null){
     pacoPhotos = [];
     let pending = 3;
@@ -149,7 +148,6 @@ function showPacoPhoto(){
 let lezenDay = 1;
 function openLezen(dayN){
   lezenDay = dayN;
-  const d = dayData(dayN);
   if(state.storyPart[dayN]===undefined) state.storyPart[dayN]=0;
   renderLezen();
   document.querySelectorAll('.screen').forEach(s=> s.classList.remove('active'));
@@ -330,7 +328,6 @@ function initPairs(p){
         pairsSel = {el, side:el.dataset.side, i:el.dataset.i};
         return;
       }
-      // andere kolom: match?
       if(pairsSel.i===el.dataset.i){
         el.classList.add('done'); pairsSel.el.classList.add('done');
         el.classList.remove('sel'); pairsSel.el.classList.remove('sel');
@@ -367,9 +364,7 @@ function initOrder(p){
 
 /* --- schuifpuzzel --- */
 function initSlide(p){
-  // pos[cel] = tegel op die cel (8 = leeg)
   slidePos = [0,1,2,3,4,5,6,7,8];
-  // schud met geldige zetten (altijd oplosbaar)
   let empty = 8;
   for(let k=0;k<80;k++){
     const opts = neighbors(empty);
@@ -453,7 +448,6 @@ function pieceSvg(cell){
 function renderKaart(){
   $('kaart-count').textContent = `${placedCount()} / 20`;
   const grid = $('jigsaw-grid');
-  // welke dag is verdiend maar nog niet gelegd?
   let earnedDay = null;
   for(let n=1;n<=20;n++){ if(state.solved[n] && !state.placed[n]){ earnedDay = n; break; } }
 
@@ -479,7 +473,7 @@ function renderKaart(){
   }
   $('kaart-uitleg').textContent = placedCount()===20
     ? 'DE KAART IS AF! Paco is gevonden en jij hebt alles opgelost. Wat een reis!'
-    : 'Los elke dag de puzzel op. Dan verdien je een stukje van de kaart. Sleep het stukje naar de vakje met het roze randje!';
+    : 'Los elke dag de puzzel op. Dan verdien je een stukje van de kaart. Sleep het stukje naar het vakje met het roze randje!';
 }
 
 function initDrag(piece){
@@ -504,7 +498,6 @@ function initDrag(piece){
       if(hit) placePiece(+piece.dataset.day);
     }
   };
-  // tik-alternatief: tik stukje, tik dan het vakje
   piece.onclick = ()=>{
     const target = $('target-cell');
     if(target){
@@ -534,20 +527,11 @@ function renderTrein(){
 
   if(d.train){
     $('trein-title').textContent = 'Onderweg!';
-    // verhaaldelen
     const partIdx = state.storyPart[d.day]||0;
-    html += d.story.map((part,i)=>{
-      const open = i<=partIdx;
-      return `<div class="trein-part ${open?'':'locked'}">
-        <div class="trein-part-head"><b>Deel ${i+1} van ${d.story.length}</b>${i<partIdx?'<span class="check">✓ gelezen</span>':''}</div>
-        ${open ? '' : '<p>Lees eerst het vorige deel in het vlogbericht.</p>'}
-      </div>`;
-    }).join('');
     html = `<div class="trein-part"><div class="trein-part-head"><b>Vlogbericht in ${d.story.length} delen</b></div>
       <p>Het bericht van vandaag is extra lang. Lees het in stukjes, de reis duurt toch nog wel even!</p>
       <button class="pill-btn" style="margin-top:10px" onclick="openLezen(${d.day})">Lees deel ${Math.min((state.storyPart[d.day]||0)+1, d.story.length)} →</button></div>`;
 
-    // bingo
     if(d.bingo){
       const hits = state.bingo[d.day] || [];
       html += `<div class="trein-part"><div class="trein-part-head"><b>Trein-bingo</b></div>
@@ -558,7 +542,6 @@ function renderTrein(){
           return `<div class="bingo-cell ${hits.includes(i)?'hit':''}" data-i="${i}"><span class="emoji">${emoji}</span>${rest.join(' ')}</div>`;
         }).join('') + `</div><div id="bingo-banner"></div></div>`;
     }
-    // bonusraadsel
     if(d.bonus){
       const done = state.bonus[d.day];
       html += `<div class="riddle-card"><div class="trein-part-head"><b>Bonusraadsel van Paco</b>${done?'<span class="check">✓</span>':''}</div>
@@ -572,7 +555,6 @@ function renderTrein(){
     html += `<p class="trein-rust">Vandaag is geen lange treindag. Maar je mag hier altijd vrij puzzelen!</p>`;
   }
 
-  // vrij puzzelen: schuifpuzzels opnieuw spelen
   const gallery = [ {img:'stonehenge', label:'Stonehenge', day:5}, {img:'lake', label:'Het meer', day:10}, {img:'lochness', label:'Loch Ness', day:16} ]
     .filter(g=> state.solved[g.day] || state.currentDay>=g.day);
   if(gallery.length){
@@ -611,8 +593,7 @@ function renderTrein(){
 
   body.querySelectorAll('.gallery-tile').forEach(el=>{
     el.addEventListener('click', ()=>{
-      const g = dayData(+el.dataset.day);
-      openPuzzel(g.day);
+      openPuzzel(+el.dataset.day);
     });
   });
 }
@@ -678,13 +659,11 @@ function renderPrijzen(items){
     ['🍽️','Beste diner', best('diner')],
     ['🍩','Beste snack', best('snack')]
   ];
-  let html = cats.map(([em,label,f])=>
+  return cats.map(([em,label,f])=>
     `<div class="prize-card"><span class="prize-emoji">${em}</span>
       <div><div class="prize-label">${label.toUpperCase()}</div>
       <div class="prize-value">${f?`${esc(f.name)} — ${f.score}`:'nog niet geproefd...'}</div></div>
     </div>`).join('');
-  const weird = items.filter(f=>f.type==='ijs').slice(-1)[0];
-  return html;
 }
 document.querySelectorAll('#ijs-seg .seg').forEach(el=>
   el.addEventListener('click', ()=>{ ijsSeg = el.dataset.seg; renderIjs(); }));
