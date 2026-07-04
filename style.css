@@ -1,0 +1,359 @@
+/* ===========================================================
+   Waar is Paco? — stijl volgens Claude Design stijlgids
+   bg #0F0E1C · kaart #1D1A33 · paars #9B6BFF · roze #FF6FC6
+   blauw #52C7F5 · leeskaart #FBF5E8 / tekst #2C2440
+   =========================================================== */
+
+:root{
+  --bg:#0F0E1C;
+  --bg-grad:linear-gradient(180deg,#181530,#0B0A16);
+  --card:#1D1A33;
+  --card2:#211E3B;
+  --line:#2E2A4C;
+  --purple:#9B6BFF;
+  --pink:#FF6FC6;
+  --pink-deep:#E14FA8;
+  --blue:#52C7F5;
+  --gold:#FFCF56;
+  --txt:#FFFFFF;
+  --txt-soft:#C9C3E6;
+  --txt-dim:#9C93BE;
+  --lees-bg:#FBF5E8;
+  --lees-txt:#2C2440;
+  --grad:linear-gradient(90deg,#9B6BFF,#FF6FC6);
+  --radius:20px;
+}
+
+*{ box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
+html,body{ margin:0; padding:0; height:100%; overscroll-behavior:none; }
+body{
+  background:var(--bg-grad);
+  background-attachment:fixed;
+  color:var(--txt);
+  font-family:'Barlow', system-ui, sans-serif;
+  user-select:none;
+}
+.app-shell{ max-width:560px; margin:0 auto; height:100dvh; display:flex; flex-direction:column; }
+
+.screen{ display:none; flex-direction:column; height:100dvh; max-width:560px; margin:0 auto; width:100%; }
+.screen.active{ display:flex; }
+.scroll-area{ flex:1; overflow-y:auto; padding:18px 20px 12px; display:flex; flex-direction:column; gap:14px; }
+.hidden{ display:none !important; }
+
+h1,h2,h3{ font-family:'Barlow Condensed', sans-serif; font-weight:800; margin:0; letter-spacing:0.4px; }
+
+/* ---------- home ---------- */
+.home-head{ display:flex; flex-direction:column; gap:2px; padding-top:6px; }
+.home-kicker{ font-size:13px; color:var(--txt-dim); font-weight:600; letter-spacing:1px; }
+.home-title-row{ display:flex; align-items:center; gap:8px; }
+.home-title-row h1{ font-size:38px; }
+.home-date{ font-size:14px; color:var(--txt-dim); }
+
+.card{ background:var(--card); border-radius:var(--radius); padding:16px; }
+
+.progress-card{ display:flex; flex-direction:column; gap:8px; }
+.progress-row{ display:flex; justify-content:space-between; align-items:center; }
+.progress-label{ font-weight:600; font-size:14px; color:var(--txt-soft); }
+.progress-count{ font-family:'Barlow Condensed'; font-weight:700; font-size:17px; color:var(--pink); }
+.progress-bar{ height:10px; border-radius:6px; background:var(--line); overflow:hidden; }
+.progress-fill{ height:100%; width:0%; background:var(--grad); border-radius:6px; transition:width .5s; }
+
+.vlog-teaser{ border:1px solid rgba(255,111,198,0.25); display:flex; flex-direction:column; gap:11px; }
+.vlog-teaser-head{ display:flex; align-items:center; gap:10px; font-weight:700; font-size:15px; }
+.vlog-teaser-text{ font-family:'Lexend'; font-size:14.5px; line-height:1.6; color:#B9B2D6; margin:0; }
+
+.clue-card{ display:flex; align-items:center; gap:12px; }
+.clue-label{ display:block; font-size:13px; color:var(--txt-dim); font-weight:600; }
+.clue-text{ display:block; font-size:15px; font-weight:600; }
+
+.train-teaser{ display:flex; align-items:center; gap:10px; border:1px solid rgba(82,199,245,0.35); cursor:pointer; }
+.train-teaser-text{ font-size:14px; color:var(--txt-soft); }
+.train-badge{ background:var(--blue); color:#0B2233; font-family:'Barlow Condensed'; font-weight:800; font-size:12px; letter-spacing:1.5px; padding:4px 10px; border-radius:6px; flex-shrink:0; }
+
+.paco-photo-strip{ display:flex; gap:10px; }
+.paco-photo-strip img{
+  width:100%; height:190px; border-radius:16px; object-fit:cover; object-position:center 22%;
+}
+.paco-svg-fallback{ width:100%; border-radius:16px; background:var(--card); display:flex; align-items:center; justify-content:center; padding:12px 0; }
+
+.cta-btn{
+  display:block; width:100%; background:var(--grad); color:#fff; border:none;
+  font-family:'Barlow Condensed'; font-weight:800; font-size:21px; letter-spacing:0.6px;
+  padding:17px; border-radius:100px; text-align:center;
+  box-shadow:0 10px 24px rgba(155,107,255,0.4); cursor:pointer;
+}
+.cta-btn:active{ transform:scale(0.98); }
+.cta-btn.done{ background:var(--card); color:var(--txt-dim); box-shadow:none; }
+.solved-note{ text-align:center; color:var(--pink); font-weight:600; font-size:14px; }
+
+.pill-btn{
+  background:var(--grad); color:#fff; border:none; font-family:'Barlow'; font-weight:700;
+  font-size:15px; padding:11px 20px; border-radius:100px; cursor:pointer; align-self:flex-start;
+}
+.pill-btn.big{ font-size:16px; padding:13px 26px; }
+.pill-btn:active{ transform:scale(0.97); }
+.link-btn{ background:none; border:none; color:var(--txt-dim); font-family:'Barlow'; font-weight:600; font-size:14px; cursor:pointer; padding:8px; }
+
+/* ---------- nav ---------- */
+.appnav{
+  display:flex; justify-content:space-around; align-items:center;
+  padding:10px 6px calc(12px + env(safe-area-inset-bottom));
+  background:rgba(15,14,28,0.96); border-top:1px solid var(--line);
+}
+.navtab{ background:none; border:none; display:flex; flex-direction:column; align-items:center; gap:3px; cursor:pointer; min-width:56px; padding:4px 2px; }
+.navtab span{ font-size:11px; font-weight:600; font-family:'Barlow'; }
+
+/* ---------- sub header ---------- */
+.sub-header{ display:flex; align-items:center; gap:10px; padding:14px 16px 8px; }
+.sub-header span{ font-weight:600; font-size:14px; color:var(--txt-soft); }
+.back-btn{ background:var(--card); color:#fff; border:none; width:40px; height:40px; border-radius:12px; font-size:19px; cursor:pointer; flex-shrink:0; }
+.puzzle-kind-badge{ margin-left:auto; background:var(--purple); color:#fff !important; font-family:'Barlow Condensed'; font-weight:800; font-size:12px !important; letter-spacing:1.5px; padding:4px 10px; border-radius:6px; }
+
+/* ---------- leeskaart ---------- */
+.lezen-wrap{ flex:1; overflow:hidden; padding:0 14px calc(16px + env(safe-area-inset-bottom)); display:flex; flex-direction:column; }
+.leeskaart{
+  background:var(--lees-bg); border-radius:24px; padding:22px 20px; flex:1; overflow:hidden;
+  display:flex; flex-direction:column; gap:12px; box-shadow:0 12px 30px rgba(0,0,0,0.25);
+}
+.leeskaart-head{ display:flex; align-items:center; gap:10px; font-weight:700; font-size:14px; color:var(--lees-txt); }
+.lezen-groet{ font-family:'Lexend'; font-style:italic; font-size:15px; color:#746C90; margin:0; }
+.lezen-body{ overflow-y:auto; display:flex; flex-direction:column; gap:13px; padding-right:2px; flex:1; }
+.lezen-body p{ font-family:'Lexend'; font-size:17px; line-height:1.7; color:var(--lees-txt); margin:0; }
+.lezen-body p.slot{ font-size:15px; color:#746C90; }
+.lezen-body .tapword{
+  background:#FFD9EE; border-bottom:2px solid var(--pink-deep); padding:0 2px; border-radius:3px; cursor:pointer;
+}
+.leeskaart-divider{ height:1px; background:rgba(44,36,64,0.12); }
+.leeskaart-foot{ display:flex; align-items:center; justify-content:space-between; gap:10px; }
+.leeskaart-foot .link-btn{ color:#746C90; }
+
+.word-pop{
+  position:fixed; left:50%; bottom:90px; transform:translateX(-50%);
+  width:min(86vw,420px); background:#fff; border:2px solid var(--pink-deep); border-radius:14px;
+  padding:12px 14px; display:flex; align-items:flex-start; gap:10px;
+  box-shadow:0 8px 20px rgba(225,79,168,0.25); z-index:60;
+}
+.word-pop-dot{ width:8px; height:8px; border-radius:50%; background:var(--pink-deep); margin-top:6px; flex-shrink:0; }
+.word-pop p{ font-family:'Barlow'; font-size:14.5px; color:var(--lees-txt); margin:0; line-height:1.5; }
+
+/* ---------- puzzel ---------- */
+.puzzle-title{ font-family:'Barlow Condensed'; font-weight:800; font-size:26px; }
+.puzzle-intro{ font-family:'Lexend'; font-size:15.5px; line-height:1.65; color:var(--txt-soft); margin:0; }
+.puzzle-footer{
+  display:flex; gap:10px; padding:10px 20px calc(14px + env(safe-area-inset-bottom));
+  border-top:1px solid var(--line); align-items:center; justify-content:space-between;
+}
+.hint-btn{ background:var(--card); color:var(--txt-soft); border:1px solid var(--line); font-weight:600; font-size:14px; padding:12px 18px; border-radius:100px; cursor:pointer; }
+.hint-bar{
+  position:fixed; left:50%; bottom:86px; transform:translateX(-50%); width:min(88vw,440px);
+  background:var(--card2); border:1px solid var(--purple); color:var(--txt-soft);
+  border-radius:14px; padding:12px 14px; font-size:14px; z-index:55;
+}
+.hint-bar b{ color:var(--pink); }
+
+/* zoek & vind scene */
+.scene-wrap{ position:relative; border-radius:18px; overflow:hidden; background:var(--card); }
+.scene-wrap svg{ display:block; width:100%; height:auto; }
+.scene-status{ display:flex; justify-content:space-between; align-items:center; font-size:14px; color:var(--txt-dim); font-weight:600; }
+.scene-status b{ color:var(--pink); }
+
+/* keuzepuzzels */
+.opt-grid{ display:grid; grid-template-columns:1fr 1fr; gap:12px; }
+.opt{
+  background:var(--card); border:2px solid var(--line); border-radius:16px; padding:12px;
+  display:flex; flex-direction:column; gap:8px; align-items:center; cursor:pointer; text-align:center;
+}
+.opt span{ font-size:14px; font-weight:600; color:var(--txt-soft); }
+.opt.sel{ border-color:var(--pink); background:#2A2050; }
+.opt.correct{ border-color:#4CD98B; }
+.opt.wrong{ border-color:#FF5C7A; animation:shake .35s; }
+.opt svg{ width:100%; height:auto; }
+@keyframes shake{ 25%{transform:translateX(-5px)} 75%{transform:translateX(5px)} }
+
+/* paren verbinden */
+.pairs-cols{ display:grid; grid-template-columns:1fr 1fr; gap:10px; }
+.pair-item{
+  background:var(--card); border:2px solid var(--line); border-radius:14px; padding:13px 10px;
+  font-size:14.5px; font-weight:600; color:var(--txt-soft); text-align:center; cursor:pointer; min-height:54px;
+  display:flex; align-items:center; justify-content:center;
+}
+.pair-item.sel{ border-color:var(--blue); background:#1B2A44; }
+.pair-item.done{ border-color:var(--purple); color:var(--purple); opacity:0.75; }
+
+/* volgorde */
+.order-list{ display:flex; flex-direction:column; gap:10px; }
+.order-item{
+  background:var(--card); border:2px solid var(--line); border-radius:14px; padding:13px 14px;
+  display:flex; align-items:center; gap:12px; cursor:pointer; font-size:14.5px; font-weight:600; color:var(--txt-soft);
+}
+.order-num{
+  width:30px; height:30px; border-radius:50%; background:var(--line); color:var(--txt-dim);
+  display:flex; align-items:center; justify-content:center; font-family:'Barlow Condensed'; font-weight:800; font-size:16px; flex-shrink:0;
+}
+.order-item.numbered .order-num{ background:var(--grad); color:#fff; }
+
+/* schuifpuzzel */
+.slide-grid{
+  display:grid; grid-template-columns:repeat(3,1fr); gap:5px; touch-action:manipulation;
+  background:var(--card); padding:8px; border-radius:18px;
+}
+.slide-tile{
+  aspect-ratio:1; border-radius:10px; overflow:hidden; cursor:pointer; position:relative;
+  background:#332D5E;
+}
+.slide-tile svg{ position:absolute; width:300%; height:300%; }
+.slide-tile.empty{ background:transparent; cursor:default; }
+
+/* ---------- puzzelkaart ---------- */
+.screen-head-row{ display:flex; align-items:center; justify-content:space-between; padding-top:6px; }
+.screen-head-row h2{ font-size:30px; }
+.head-count{ font-family:'Barlow Condensed'; font-weight:700; font-size:19px; color:var(--pink); }
+.kaart-uitleg{ font-size:14px; color:var(--txt-dim); margin:0; line-height:1.55; }
+
+.tray{ background:var(--card2); border:1px dashed var(--pink); border-radius:16px; padding:12px; display:flex; align-items:center; gap:12px; }
+.tray span{ font-size:13.5px; color:var(--txt-soft); font-weight:600; }
+.tray-piece{
+  width:64px; height:64px; border-radius:10px; overflow:hidden; flex-shrink:0; position:relative;
+  box-shadow:0 6px 16px rgba(255,111,198,0.45); border:2px solid var(--pink); touch-action:none; cursor:grab;
+}
+.tray-piece svg{ position:absolute; }
+.tray-piece.dragging{ position:fixed; z-index:100; pointer-events:none; }
+
+.jigsaw-wrap{ border-radius:18px; background:var(--card); padding:8px; }
+.jigsaw-grid{ display:grid; grid-template-columns:repeat(4,1fr); gap:4px; }
+.jig-cell{ aspect-ratio:1; border-radius:8px; overflow:hidden; position:relative; background:#262244; }
+.jig-cell .num{
+  position:absolute; inset:0; display:flex; align-items:center; justify-content:center;
+  font-family:'Barlow Condensed'; font-weight:800; font-size:18px; color:#4A4470;
+}
+.jig-cell.locked{ border:1.5px dashed #3A3560; }
+.jig-cell.earned-slot{ border:2px dashed var(--pink); background:#33204A; }
+.jig-cell.earned-slot .num{ color:var(--pink); }
+.jig-cell.placed{ background:#0E2233; }
+.jig-cell svg{ position:absolute; }
+.jig-cell.flash{ animation:flashPiece .7s; }
+@keyframes flashPiece{ 0%{filter:brightness(2.2)} 100%{filter:none} }
+
+.legend{ display:flex; gap:16px; justify-content:center; font-size:13px; color:var(--txt-dim); }
+.legend .dot{ display:inline-block; width:11px; height:11px; border-radius:3px; margin-right:5px; vertical-align:-1px; }
+.dot-placed{ background:var(--blue); }
+.dot-earned{ background:var(--pink); }
+.dot-locked{ background:transparent; border:1.5px dashed #4A4470; }
+
+/* ---------- trein ---------- */
+.trein-part{ background:var(--card); border-radius:16px; padding:14px 16px; margin-bottom:12px; }
+.trein-part-head{ display:flex; justify-content:space-between; align-items:center; margin-bottom:6px; }
+.trein-part-head b{ font-family:'Barlow Condensed'; font-size:18px; font-weight:700; }
+.trein-part p{ font-family:'Lexend'; font-size:15.5px; line-height:1.65; color:var(--txt-soft); margin:8px 0 0; }
+.trein-part.locked{ opacity:0.55; }
+.check{ color:#4CD98B; font-weight:700; }
+
+.bingo-grid{ display:grid; grid-template-columns:repeat(3,1fr); gap:8px; }
+.bingo-cell{
+  aspect-ratio:1.15; background:var(--card2); border:2px solid var(--line); border-radius:12px;
+  display:flex; flex-direction:column; align-items:center; justify-content:center; gap:4px;
+  font-size:13px; font-weight:600; color:var(--txt-soft); cursor:pointer; text-align:center; padding:4px;
+}
+.bingo-cell .emoji{ font-size:22px; }
+.bingo-cell.hit{ border-color:var(--pink); background:#3A2050; }
+.bingo-banner{ text-align:center; font-family:'Barlow Condensed'; font-weight:800; font-size:22px; color:var(--gold); padding:6px; }
+
+.riddle-card{ background:var(--card); border-radius:16px; padding:16px; margin-bottom:12px; }
+.riddle-card p{ font-family:'Lexend'; font-size:15.5px; line-height:1.65; margin:0 0 10px; color:var(--txt-soft); }
+.riddle-answer-row{ display:flex; gap:8px; flex-wrap:wrap; }
+.riddle-opt{ background:var(--card2); border:2px solid var(--line); color:var(--txt-soft); border-radius:100px; padding:9px 16px; font-weight:600; font-size:14px; cursor:pointer; }
+.riddle-opt.correct{ border-color:#4CD98B; color:#4CD98B; }
+.riddle-opt.wrong{ border-color:#FF5C7A; animation:shake .35s; }
+
+.gallery-row{ display:flex; gap:10px; flex-wrap:wrap; }
+.gallery-tile{
+  flex:1 1 28%; background:var(--card2); border:2px solid var(--line); border-radius:14px;
+  padding:14px 8px; text-align:center; font-weight:600; font-size:13.5px; color:var(--txt-soft); cursor:pointer;
+}
+.gallery-tile b{ display:block; font-family:'Barlow Condensed'; font-size:17px; color:var(--txt); }
+
+.trein-rust{ text-align:center; color:var(--txt-dim); font-size:14.5px; line-height:1.6; padding:20px 10px; }
+
+/* ---------- ijs & eten ---------- */
+.seg-row{ display:flex; gap:8px; flex-wrap:wrap; }
+.seg{
+  background:var(--card); border:2px solid var(--line); color:var(--txt-dim); font-weight:600; font-size:14px;
+  border-radius:100px; padding:9px 16px; cursor:pointer;
+}
+.seg.on{ border-color:var(--pink); color:#fff; background:#33204A; }
+
+.food-entry{ background:var(--card); border-radius:16px; padding:12px 14px; display:flex; gap:12px; align-items:center; margin-bottom:10px; }
+.food-entry.top1{ border:2px solid var(--gold); }
+.food-thumb{ width:52px; height:52px; border-radius:12px; background:var(--card2); overflow:hidden; flex-shrink:0; display:flex; align-items:center; justify-content:center; font-size:24px; }
+.food-thumb img{ width:100%; height:100%; object-fit:cover; }
+.food-info{ flex:1; min-width:0; }
+.food-name{ font-weight:700; font-size:15px; display:flex; align-items:center; gap:6px; }
+.food-meta{ font-size:12.5px; color:var(--txt-dim); }
+.food-score{
+  font-family:'Barlow Condensed'; font-weight:800; font-size:22px; color:var(--pink);
+  background:#33204A; border-radius:12px; padding:6px 12px; flex-shrink:0;
+}
+.paco-reactie{ background:var(--card2); border-radius:12px; padding:10px 12px; font-size:13.5px; color:var(--txt-soft); display:flex; gap:8px; align-items:center; margin-bottom:12px; }
+.paco-reactie svg{ flex-shrink:0; }
+.prize-card{ background:var(--card); border-radius:16px; padding:14px 16px; margin-bottom:10px; display:flex; align-items:center; gap:12px; }
+.prize-emoji{ font-size:26px; }
+.prize-label{ font-size:12.5px; color:var(--txt-dim); font-weight:600; letter-spacing:0.5px; }
+.prize-value{ font-weight:700; font-size:15px; }
+.empty-note{ text-align:center; color:var(--txt-dim); font-size:14.5px; padding:26px 16px; line-height:1.6; }
+
+/* invoer sheet */
+.overlay{ position:fixed; inset:0; background:rgba(8,7,18,0.75); z-index:80; display:flex; align-items:flex-end; justify-content:center; }
+.sheet{
+  background:var(--card2); border-radius:24px 24px 0 0; padding:20px 20px calc(24px + env(safe-area-inset-bottom));
+  width:100%; max-width:560px; display:flex; flex-direction:column; gap:12px; max-height:88dvh; overflow-y:auto;
+}
+.sheet-head{ display:flex; justify-content:space-between; align-items:center; font-family:'Barlow Condensed'; font-weight:800; font-size:22px; }
+.sheet input[type=text]{
+  background:var(--card); border:2px solid var(--line); border-radius:14px; color:#fff;
+  font-family:'Barlow'; font-size:15px; padding:13px 14px; outline:none;
+}
+.sheet input[type=text]:focus{ border-color:var(--purple); }
+.photo-btn{ background:var(--card); border:2px dashed var(--line); border-radius:14px; padding:13px; text-align:center; font-weight:600; font-size:14px; color:var(--txt-dim); cursor:pointer; }
+.photo-preview img{ width:100%; max-height:180px; object-fit:cover; border-radius:14px; }
+.rating-row{ display:flex; justify-content:space-between; align-items:center; font-weight:600; color:var(--txt-soft); }
+.rating-value{ font-family:'Barlow Condensed'; font-weight:800; font-size:30px; color:var(--pink); }
+input[type=range]{ width:100%; accent-color:#FF6FC6; height:34px; }
+
+/* ---------- route / check-in ---------- */
+.route-list{ display:flex; flex-direction:column; }
+.route-stop{ display:flex; gap:14px; cursor:pointer; }
+.route-line-col{ display:flex; flex-direction:column; align-items:center; width:30px; flex-shrink:0; }
+.route-dot{
+  width:22px; height:22px; border-radius:50%; border:3px solid var(--line); background:var(--card);
+  flex-shrink:0; display:flex; align-items:center; justify-content:center;
+}
+.route-stop.visited .route-dot{ border-color:var(--purple); background:var(--purple); }
+.route-stop.here .route-dot{ border-color:var(--pink); background:var(--pink); box-shadow:0 0 0 5px rgba(255,111,198,0.25); }
+.route-connector{ width:3px; flex:1; background:var(--line); min-height:26px; }
+.route-stop.visited .route-connector{ background:var(--purple); }
+.route-info{ padding-bottom:18px; flex:1; }
+.route-name{ font-family:'Barlow Condensed'; font-weight:700; font-size:20px; }
+.route-sub{ font-size:13px; color:var(--txt-dim); }
+.route-days{ display:flex; gap:6px; margin-top:8px; flex-wrap:wrap; }
+.day-chip{
+  background:var(--card); border:1.5px solid var(--line); color:var(--txt-dim); font-weight:700;
+  font-size:13px; border-radius:10px; padding:6px 11px; cursor:pointer;
+}
+.day-chip.open{ border-color:var(--purple); color:#fff; }
+.day-chip.today{ border-color:var(--pink); color:var(--pink); }
+.day-chip.solved{ background:#33204A; border-color:var(--pink); color:#fff; }
+
+/* ---------- win overlay ---------- */
+.win-card{
+  background:var(--card2); border-radius:26px; margin:auto; padding:28px 24px; width:min(86vw,380px);
+  display:flex; flex-direction:column; align-items:center; gap:10px; text-align:center;
+  border:1px solid rgba(255,111,198,0.35); box-shadow:0 20px 60px rgba(0,0,0,0.5);
+}
+.win-card h3{ font-size:30px; }
+.win-card p{ margin:0; color:var(--txt-soft); font-size:15px; line-height:1.55; }
+.paco-big{ animation:pop .5s; }
+@keyframes pop{ 0%{transform:scale(0.4)} 70%{transform:scale(1.12)} 100%{transform:scale(1)} }
+
+@media (min-width:700px){
+  .home-title-row h1{ font-size:44px; }
+}
